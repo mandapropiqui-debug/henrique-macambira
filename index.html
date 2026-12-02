@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230d0e10%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27sans-serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23fff%27%3EHM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Dentist","name":"Dr. Henrique Macambira","description":"Dentista em Teresina-PI. Lentes de contato dental, facetas, alinhadores, reabilitação oral, prótese e gengivoplastia.","telephone":"+5586994571361","url":"https://www.instagram.com/dr.henriquemacambira/","sameAs":["https://www.instagram.com/dr.henriquemacambira/"],"identifier":"CRO-PI 4342","address":{"@type":"PostalAddress","streetAddress":"Rua Mato Grosso, 720, sala 203, Torre 1, Shopping Rio Poty","addressLocality":"Teresina","addressRegion":"PI","postalCode":"64000-710","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-5.0784558,"longitude":-42.8024562},"medicalSpecialty":"Dentistry","availableService":[{"@type":"MedicalProcedure","name":"Lentes de contato dental (laminados cerâmicos)"},{"@type":"MedicalProcedure","name":"Facetas de resina"},{"@type":"MedicalProcedure","name":"Alinhadores"},{"@type":"MedicalProcedure","name":"Reabilitação oral (coroa, onlay, pino de fibra de vidro)"},{"@type":"MedicalProcedure","name":"Prótese dentária"},{"@type":"MedicalProcedure","name":"Gengivoplastia"}]}
@@ -28,14 +29,24 @@
 
 <!-- ABERTURA -->
 <div id="open" role="dialog" aria-label="Abertura">
-  <canvas id="veil"></canvas>
   <div class="o-core">
-    <div class="o-mark" aria-label="Dr. Henrique Macambira"><span>H</span><span>M</span></div>
-    <h1 class="o-name"><span class="lt">Dr. Henrique</span> <span class="hv">Macambira</span></h1>
-    <p class="o-call" id="ocall">Passe o dedo para rasgar o véu</p>
+    <svg class="o-mark" viewBox="0 0 260 110" role="img" aria-label="HM">
+      <g fill="none" stroke="#fff" stroke-linecap="butt" stroke-linejoin="miter">
+        <path class="s s1" pathLength="1" d="M26 10V100" stroke-width="5"/>
+        <path class="s s2" pathLength="1" d="M104 10V100" stroke-width="5"/>
+        <path class="s s3 mid" pathLength="1" d="M26 55H104" stroke-width="5"/>
+        <path class="s s4" pathLength="1" d="M138 100V10" stroke-width="12"/>
+        <path class="s s5" pathLength="1" d="M138 14L184 78L230 14" stroke-width="12"/>
+        <path class="s s6" pathLength="1" d="M230 10V100" stroke-width="12"/>
+      </g>
+    </svg>
+    <h1 class="o-name"><span class="ow"><span>Dr.</span></span> <span class="ow"><span class="lt">Henrique</span></span> <span class="ow"><span class="hv">Macambira</span></span></h1>
+    <p class="o-sub"><span>Dentista</span><i></i><span>CRO-PI 4342</span></p>
   </div>
+  <i class="o-beam" aria-hidden="true"></i>
   <button class="o-skip" id="skip" type="button">Entrar direto</button>
 </div>
+<i id="flash" aria-hidden="true"></i>
 
 <nav id="menu" aria-label="Atalhos">
   <div class="m-in">
@@ -52,9 +63,10 @@
 
 <!-- 1. LINKS -->
 <section id="links" class="s s-links" data-sec="links">
+  <div class="wm" aria-hidden="true"><div class="wm-t"><span>Henrique Macambira</span><span>Henrique Macambira</span><span>Henrique Macambira</span><span>Henrique Macambira</span><span>Henrique Macambira</span><span>Henrique Macambira</span><span>Henrique Macambira</span><span>Henrique Macambira</span></div><div class="wm-t r"><span>Henrique Macambira</span><span>Henrique Macambira</span><span>Henrique Macambira</span><span>Henrique Macambira</span><span>Henrique Macambira</span><span>Henrique Macambira</span><span>Henrique Macambira</span><span>Henrique Macambira</span></div></div>
   <div class="hero">
     <i class="band" aria-hidden="true"></i><i class="band b2" aria-hidden="true"></i>
-    <img class="cut-ph" src="m/dr_cut.png" alt="Dr. Henrique Macambira, dentista em Teresina">
+    <div class="ph-w"><img class="cut-ph" src="m/dr_cut2.png" alt="Dr. Henrique Macambira, dentista em Teresina"></div>
     <div class="l-top" data-enter="foco">
       <p class="l-cro" id="cro">CRO-PI 4342</p>
       <h2 class="l-name"><span class="lt">Dr. Henrique</span><br><span class="hv">Macambira</span></h2>
@@ -67,6 +79,8 @@
     <a class="btn btn-2" data-enter="assentar" href="https://www.google.com/maps/search/?api=1&query=-5.0784558,-42.8024562" target="_blank" rel="noopener"><span class="ic" data-i="pin"></span><span class="bt"><b>Como chegar</b><small>Shopping Rio Poty, Teresina</small></span></a>
   </div>
 </section>
+
+<div class="mq" aria-hidden="true"><div class="mq-t"><span class="lt">Lentes de contato dental</span><i></i><span class="hv">Facetas de resina</span><i></i><span class="lt">Alinhadores invisíveis</span><i></i><span class="hv">Reabilitação oral</span><i></i><span class="lt">Prótese dentária</span><i></i><span class="hv">Gengivoplastia</span><i></i><span class="lt">Lentes de contato dental</span><i></i><span class="hv">Facetas de resina</span><i></i><span class="lt">Alinhadores invisíveis</span><i></i><span class="hv">Reabilitação oral</span><i></i><span class="lt">Prótese dentária</span><i></i><span class="hv">Gengivoplastia</span><i></i><span class="lt">Lentes de contato dental</span><i></i><span class="hv">Facetas de resina</span><i></i><span class="lt">Alinhadores invisíveis</span><i></i><span class="hv">Reabilitação oral</span><i></i><span class="lt">Prótese dentária</span><i></i><span class="hv">Gengivoplastia</span><i></i><span class="lt">Lentes de contato dental</span><i></i><span class="hv">Facetas de resina</span><i></i><span class="lt">Alinhadores invisíveis</span><i></i><span class="hv">Reabilitação oral</span><i></i><span class="lt">Prótese dentária</span><i></i><span class="hv">Gengivoplastia</span><i></i></div></div>
 
 <!-- 8. TRIAGEM -->
 <section id="triagem" class="s s-tri s2" data-sec="agendar">
@@ -88,52 +102,21 @@
 </section>
 
 <!-- 2. ANTES E DEPOIS -->
-<section id="antes" class="s s-antes s2" data-sec="casos">
+<section id="antes" class="s lite s-antes s2" data-sec="casos">
   <header class="sh" data-enter="assentar">
     <h2 class="t"><span class="lt">Antes e</span> <span class="hv">depois</span></h2>
-    <p class="lead">Arraste a linha para ver o antes e o depois. Deslize para o lado para ver outros casos.</p>
+    <p class="lead"><span class="m-only">Arraste a linha para ver o antes e o depois. Deslize para o lado para ver outros casos.</span><span class="d-only">Arraste a linha para ver o antes e o depois. Use as setas para ver outros casos.</span></p>
   </header>
   <div class="cases" id="cases"></div>
   <div class="car-nav"><button type="button" id="cprev" aria-label="Caso anterior">&larr;</button><span id="ccount">1 / 1</span><button type="button" id="cnext" aria-label="Próximo caso">&rarr;</button></div>
   <p class="fine" data-enter="dissolver">As imagens mostram casos já realizados. O resultado de cada pessoa depende de avaliação individual.</p>
 </section>
 
-<!-- 3. BANCADA -->
-<section id="bancada" class="s s-banc" data-sec="casos">
-  <header class="sh" data-enter="assentar">
-    <h2 class="t"><span class="lt">Bancada da</span> <span class="hv">lâmina</span></h2>
-    <p class="lead">Passe o dedo sobre o dente e acenda as camadas de uma lente de contato dental.</p>
-  </header>
-  <div class="bench" id="bench" data-enter="foco">
-    <svg viewBox="0 0 120 200" id="tooth" aria-label="Ilustração de um dente com camadas">
-      <defs>
-        <radialGradient id="gShine" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-        <linearGradient id="gTr" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#0d0e10" stop-opacity="0"/><stop offset="1" stop-color="#0d0e10" stop-opacity=".78"/></linearGradient>
-        <linearGradient id="gBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7bcc4"/><stop offset="1" stop-color="#fff"/></linearGradient>
-        <clipPath id="cTooth"><path id="pTooth" d="M42 10C30 14 22 40 14 90 10 130 12 165 22 186c8 10 68 10 76 0 10-21 12-56 8-96C98 40 90 14 78 10 66 6 54 6 42 10z"/></clipPath>
-      </defs>
-      <g clip-path="url(#cTooth)">
-        <rect width="120" height="200" fill="rgba(255,255,255,.05)"/>
-        <rect id="lBase" width="120" height="200" fill="url(#gBase)" opacity="0"/>
-        <rect id="lTr" width="120" height="200" fill="url(#gTr)" opacity="0"/>
-        <circle id="lSh" r="46" fill="url(#gShine)" opacity="0"/>
-      </g>
-      <use href="#pTooth" fill="none" stroke="#b7bcc4" stroke-opacity=".55" stroke-width=".8"/>
-    </svg>
-    <div class="b-tg" role="group" aria-label="Camadas">
-      <button type="button" data-l="lBase" aria-pressed="false">Base</button>
-      <button type="button" data-l="lTr" aria-pressed="false">Translucidez</button>
-      <button type="button" data-l="lSh" aria-pressed="false">Brilho</button>
-    </div>
-  </div>
-  <p class="fine" data-enter="dissolver">Ilustração simplificada, sem medidas. Como cada caso é planejado depende da avaliação com o Dr. Henrique.</p>
-</section>
-
 <!-- 4. TRATAMENTOS -->
 <section id="tratamentos" class="s s-trat s2" data-sec="trat">
   <header class="sh" data-enter="assentar">
     <h2 class="t"><span class="lt">O que se</span> <span class="hv">faz aqui</span></h2>
-    <p class="lead">Role para percorrer os tratamentos publicados no perfil.</p>
+    <p class="lead"><span class="m-only">Deslize para o lado e veja os tratamentos publicados no perfil.</span><span class="d-only">Os tratamentos publicados no perfil.</span></p>
   </header>
   <div class="hz" id="hz">
     <div class="hz-stick">
@@ -153,9 +136,10 @@
 <section id="bastidores" class="s s-bast" data-sec="trat">
   <header class="sh" data-enter="assentar">
     <h2 class="t"><span class="lt">Nos</span> <span class="hv">bastidores</span></h2>
-    <p class="lead">O vídeo anda com a sua rolagem.</p>
+    <p class="lead"><span class="m-only">Role para trocar de vídeo.</span><span class="d-only">Quatro momentos do consultório, em vídeo.</span></p>
   </header>
   <div class="sc" id="sc">
+    <div class="sc-grid" id="scGrid"></div>
     <div class="sc-stick">
       <div class="sc-frame"><video id="scv" muted playsinline preload="auto" poster="m/v_hs_06.jpg"></video><div class="sc-cap" id="scCap"></div></div>
       <div class="sc-dots" id="scDots"></div>
@@ -164,12 +148,12 @@
 </section>
 
 <!-- 6. SOBRE -->
-<section id="sobre" class="s s-sobre s2" data-sec="sobre">
+<section id="sobre" class="s lite s-sobre s2" data-sec="sobre">
   <header class="sh" data-enter="assentar">
     <h2 class="t"><span class="lt">Quem vai</span> <span class="hv">cuidar</span></h2>
   </header>
   <div class="lens" id="lens" data-enter="foco">
-    <canvas id="dith"></canvas>
+    <img id="dith" src="m/d_p2.jpg" alt="" aria-hidden="true">
     <img id="real" src="m/d_p2.jpg" alt="Dr. Henrique Macambira, dentista" loading="lazy">
     <span class="ring" id="ring"></span>
   </div>
@@ -203,7 +187,7 @@
 
 
 <!-- 9. FAQ -->
-<section id="faq" class="s s-faq" data-sec="agendar">
+<section id="faq" class="s lite s-faq" data-sec="agendar">
   <header class="sh" data-enter="assentar">
     <h2 class="t"><span class="lt">Perguntas</span> <span class="hv">frequentes</span></h2>
   </header>
@@ -215,6 +199,8 @@
     <div class="fb" data-enter="assentar"><button type="button" aria-expanded="false"><span>Qual é o registro profissional?</span><i></i></button><div class="fa"><p>CRO-PI 4342.</p></div></div>
   </div>
 </section>
+
+<div class="mq mq-r" aria-hidden="true"><div class="mq-t"><span class="lt">Lentes de contato dental</span><i></i><span class="hv">Facetas de resina</span><i></i><span class="lt">Alinhadores invisíveis</span><i></i><span class="hv">Reabilitação oral</span><i></i><span class="lt">Prótese dentária</span><i></i><span class="hv">Gengivoplastia</span><i></i><span class="lt">Lentes de contato dental</span><i></i><span class="hv">Facetas de resina</span><i></i><span class="lt">Alinhadores invisíveis</span><i></i><span class="hv">Reabilitação oral</span><i></i><span class="lt">Prótese dentária</span><i></i><span class="hv">Gengivoplastia</span><i></i><span class="lt">Lentes de contato dental</span><i></i><span class="hv">Facetas de resina</span><i></i><span class="lt">Alinhadores invisíveis</span><i></i><span class="hv">Reabilitação oral</span><i></i><span class="lt">Prótese dentária</span><i></i><span class="hv">Gengivoplastia</span><i></i><span class="lt">Lentes de contato dental</span><i></i><span class="hv">Facetas de resina</span><i></i><span class="lt">Alinhadores invisíveis</span><i></i><span class="hv">Reabilitação oral</span><i></i><span class="lt">Prótese dentária</span><i></i><span class="hv">Gengivoplastia</span><i></i></div></div>
 
 <!-- 10. CONTATO -->
 <section id="contato" class="s s-ct s2" data-sec="agendar">
