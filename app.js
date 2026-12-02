@@ -85,12 +85,13 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=
 /* ===== ANTES E DEPOIS: um só formato (arrastar a linha), carrossel lateral ===== */
 const M='m/',src=n=>`${M}${n}.jpg`;
 const CASES=[
+ ['Lentes de','porcelana','c_porc_a','c_porc_d'],
  ['Facetas de','resina','c_resina_a','c_resina_d'],
- ['Alinhadores,','de frente','c_diastema_a','c_diastema_d'],
- ['Alinhadores,','de perfil','c_lateral_a','c_lateral_d'],
- ['Facetas,','vista lateral','c_faceta_a','c_faceta_d'],
+ ['Sorriso,','de frente','c_diastema_a','c_diastema_d'],
+ ['Sorriso,','de perfil','c_lateral_a','c_lateral_d'],
+ ['Sorriso,','vista lateral','c_perfil2_a','c_perfil2_d'],
  ['Gengivo','plastia','c_gengiva_0','c_gengiva_2'],
- ['Urgência estética,','dente 21','c_dente21_a','c_dente21_d'],
+ ['Novo sorriso,','de frente','c_novo_a','c_novo_d','1288/530'],
  ['Reconstrução com','pino de fibra','c_pino_a','c_pino_d'],
  ['Coroa de','cerômero','c_ceromero_a','c_ceromero_d'],
  ['Prótese','total superior','c_total_a','c_total_d'],
@@ -98,11 +99,11 @@ const CASES=[
 ];
 const casesEl=$('#cases'),cc=$('#ccount');
 const clampv=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-CASES.forEach(([t1,t2,a,d],i)=>{
+CASES.forEach(([t1,t2,a,d,ar],i)=>{
  const el=document.createElement('article');el.className='case';
  el.innerHTML=`<h3><span class="lt">${t1}</span> <span class="hv">${t2}</span></h3><div class="cmp"><img src="${src(a)}" alt="Antes: ${t1} ${t2}" ${i>1?'loading="lazy"':''}><div class="layer"><img src="${src(d)}" alt="Depois: ${t1} ${t2}" ${i>1?'loading="lazy"':''}></div><span class="lb l">Antes</span><span class="lb r">Depois</span><div class="hd v" tabindex="0" role="slider" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100"></div></div>`;
  casesEl.appendChild(el);
- const b=$('.cmp',el),top=$('.layer',b),hd=$('.hd',b);let v=.5,on=false;
+ const b=$('.cmp',el),top=$('.layer',b),hd=$('.hd',b);let v=.5,on=false;if(ar){b.style.aspectRatio=ar;b.classList.add('fit')}
  const set=x=>{v=clampv(x);top.style.clipPath=`inset(0 0 0 ${v*100}%)`;hd.style.left=v*100+'%';hd.setAttribute('aria-valuenow',Math.round(v*100))};
  const px=e=>{const r=b.getBoundingClientRect();return clampv((e.clientX-r.left)/r.width)};
  set(.5);
@@ -124,7 +125,7 @@ const panels=$$('.pn');panels.forEach((p,i)=>p.style.setProperty('--k',i%3));
 const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.55});panels.forEach(p=>pio.observe(p));
 
 /* ===== BASTIDORES: vídeo comandado pela rolagem ===== */
-const CLIPS=[['hs_06','Planejamento digital'],['hs_09','Apresentação do plano de tratamento'],['hs_11','Prova de prótese'],['hs_16','Entrega de prótese']];
+const CLIPS=[['porc','Lentes de porcelana, antes e depois'],['hs_06','Planejamento digital'],['hs_09','Apresentação do plano de tratamento'],['hs_11','Prova de prótese'],['hs_16','Entrega de prótese']];
 const sc=$('#sc'),scF=$('.sc-frame',sc),scStick=$('.sc-stick',sc),capEl=$('#scCap'),dots=$('#scDots');
 $('#scv').remove();
 const vids=CLIPS.map(([n],i)=>{const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.setAttribute('muted','');v.src=`${M}v_${n}.mp4`;v.setAttribute('playsinline','');v.style.cssText='position:absolute;inset:0;opacity:'+(i?0:1)+';transition:opacity .6s';scF.insertBefore(v,capEl);return v});

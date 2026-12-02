@@ -576,3 +576,16 @@ section.lite #dith{filter:invert(1) hue-rotate(180deg) grayscale(1) contrast(1.4
 .wm-t{animation-duration:110s}.wm-t.r{animation-duration:130s}
 }
 @media (prefers-reduced-motion:reduce){.wm{animation:none}}
+/* v12: alinhadores com duas fotos alternando */
+.pn-ph{position:relative;overflow:hidden}
+.pn-ph img{display:block;width:100%}
+.pn-ph .alt{position:absolute;inset:0;height:100%;object-fit:cover;animation:altx 9s ease-in-out infinite}
+@keyframes altx{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+.pn-tag{position:absolute;left:12px;bottom:12px;z-index:2;display:grid;padding:7px 12px;border-radius:12px;background:rgba(13,14,16,.7);font-size:13px;line-height:1.2}
+.pn-tag b{grid-area:1/1;font-weight:500;animation:altx 9s ease-in-out infinite reverse}
+.pn-tag b+b{animation-direction:normal}
+@media (prefers-reduced-motion:reduce){.pn-ph .alt,.pn-tag b{animation:none}.pn-tag b+b{display:none}.pn-ph .alt{opacity:0}}
+/* v13: moldura do antes/depois acompanha a proporção da foto quando ela é larga */
+.case{display:flex;flex-direction:column}
+.cmp.fit{margin:auto 0}
+@media (min-width:1024px){.sc.grid .sc-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.sc-grid figcaption{font-size:13.5px;padding:9px 12px}.sc-grid figure{transform:translateY(110px) rotate(calc((var(--k) - 2)*2deg))}}
