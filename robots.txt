@@ -10,4 +10,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://mandapropiqui-debug.github.io/henrique-macambira/sitemap.xml
+Sitemap: https://henriquemacambira.com.br/sitemap.xml
